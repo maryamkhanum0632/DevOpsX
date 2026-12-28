@@ -1,0 +1,37 @@
+---
+- name: DevOpsX Server Automation
+  hosts: local
+  become: false
+  gather_facts: true
+
+  tasks:
+    - name: Display server hostname
+      debug:
+        msg: "Server: {{ ansible_hostname }}"
+
+    - name: Display operating system
+      debug:
+        msg: "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Display available memory
+      debug:
+        msg: "Available RAM: {{ ansible_memfree_mb }} MB"
+
+    - name: Check disk usage
+      command: df -h /
+      register: disk_info
+      changed_when: false
+
+    - name: Show disk information
+      debug:
+        var: disk_info.stdout_lines
+
+    - name: Check Docker service
+      command: systemctl is-active docker
+      register: docker_status
+      changed_when: false
+      failed_when: false
+
+    - name: Display Docker status
+      debug:
+        msg: "Docker status: {{ docker_status.stdout }}"
