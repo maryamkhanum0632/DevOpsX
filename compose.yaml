@@ -1,0 +1,10 @@
+services:
+  devopsx:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: devopsx:latest
+    container_name: devopsx-compose
+    ports:
+      - "8091:80"
+    restart: unless-stopped
